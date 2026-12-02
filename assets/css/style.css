@@ -88,16 +88,24 @@ html {
   pointer-events: none;
 }
 
-.backdrop::before {
+.backdrop-art {
   position: absolute;
   top: 50%;
   right: var(--art-edge);
   width: max(var(--art-width), 40rem);
   height: var(--art-height);
   transform: translateY(-50%);
+  opacity: 0;
   background: var(--print);
   mask: var(--specimen) center / contain no-repeat;
-  content: "";
+}
+
+html[data-theme="light"] .backdrop-art[data-theme="light"],
+html[data-theme="dark"] .backdrop-art[data-theme="dark"],
+html[data-theme="dracula"] .backdrop-art[data-theme="dracula"],
+html[data-theme="gruvbox"] .backdrop-art[data-theme="gruvbox"],
+html[data-theme="nord"] .backdrop-art[data-theme="nord"] {
+  opacity: 1;
 }
 
 .header {
@@ -112,12 +120,73 @@ html {
   border-bottom: 1px solid var(--rule);
 }
 
+.header-start {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.625rem, 3vw, 2rem);
+}
+
 .wordmark {
   color: inherit;
   font-size: 1.375rem;
   font-weight: 700;
   letter-spacing: -0.07em;
   text-decoration: none;
+}
+
+.site-menu {
+  position: relative;
+}
+
+.site-menu summary {
+  display: grid;
+  min-height: 2.75rem;
+  padding-inline: 0.375rem;
+  place-items: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.site-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-menu summary:hover,
+.site-menu[open] summary {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.site-links {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  display: grid;
+  min-width: 9.5rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--ink);
+  background: var(--page);
+  font-size: 0.9375rem;
+}
+
+.site-links a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-links a + a {
+  border-top: 1px solid var(--rule);
+}
+
+.site-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .theme-control {
@@ -127,13 +196,8 @@ html {
 }
 
 .theme-label {
-  min-width: 7rem;
   font-size: 0.875rem;
   text-align: right;
-}
-
-.theme-label strong {
-  margin-left: 0.2em;
 }
 
 .theme-slider {
@@ -246,6 +310,14 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    transition: background-color 260ms ease, color 260ms ease;
+  }
+
+  .backdrop-art {
+    transition: opacity 260ms ease;
+  }
+
   .theme-marker {
     transition: left 180ms cubic-bezier(0.2, 0.85, 0.25, 1);
   }
@@ -304,6 +376,7 @@ html {
   gap: 0 1.35rem;
   margin: 0.65rem 0 0;
   padding: 0;
+  scroll-margin-top: calc(var(--header-height) + 1rem);
   list-style: none;
 }
 
@@ -331,7 +404,7 @@ html {
     --header-height: 4.125rem;
   }
 
-  .backdrop::before {
+  .backdrop-art {
     top: 46%;
     right: -34vw;
     width: max(122vw, 27rem);
@@ -351,7 +424,7 @@ html {
   }
 
   .theme-slider {
-    width: 10rem;
+    width: clamp(7.5rem, 35vw, 10rem);
     height: 2.25rem;
   }
 }

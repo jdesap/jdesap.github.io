@@ -8,7 +8,7 @@ Quando modifichi il CSS o il JavaScript, aggiorna il parametro `v` del relativo 
 
 Per l’anteprima locale, dalla radice del repository esegui `python3 -m http.server 8000` e apri [localhost:8000](http://localhost:8000).
 
-Per aggiungere una pagina, crea il relativo file HTML e collegalo dalla home quando è pronto. Il sito usa HTML, CSS e JavaScript, senza build o backend. Le vecchie pagine sono recuperabili dalla cronologia Git.
+Per aggiungere una pagina, crea il relativo file HTML e inserisci il link nel menu di `index.html` quando è pronto. Il sito usa HTML, CSS e JavaScript, senza build o backend. Le vecchie pagine sono recuperabili dalla cronologia Git.
 
 ## Immagini
 

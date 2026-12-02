@@ -15,6 +15,18 @@ try {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
+  const menu = document.getElementById("site-menu");
+
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target) || event.target.closest(".site-links a")) menu.open = false;
+  });
+
+  menu.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu.open) return;
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  });
+
   const control = document.getElementById("theme-control");
   const slider = document.getElementById("theme-slider");
   const track = document.getElementById("theme-track");

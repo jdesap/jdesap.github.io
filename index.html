@@ -5,21 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sito personale di Jude De Sa’Pinto, studente di matematica a Padova.">
   <title>Jude De Sa’Pinto</title>
-  <script src="assets/js/site.js?v=b06ec9e"></script>
-  <link rel="stylesheet" href="assets/css/style.css?v=b06ec9e">
+  <script src="assets/js/site.js?v=110e4e62"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=bc22f479">
 </head>
 <body class="site">
-  <div class="backdrop" aria-hidden="true"></div>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop-art" data-theme="light"></div>
+    <div class="backdrop-art" data-theme="dark"></div>
+    <div class="backdrop-art" data-theme="dracula"></div>
+    <div class="backdrop-art" data-theme="gruvbox"></div>
+    <div class="backdrop-art" data-theme="nord"></div>
+  </div>
 
   <header class="header shell">
-    <a class="wordmark" href="./">jdesap.</a>
+    <div class="header-start">
+      <a class="wordmark" href="./">jdesap.</a>
+      <details class="site-menu" id="site-menu">
+        <summary>Menu</summary>
+        <nav class="site-links" aria-label="Navigazione del sito">
+          <a href="./" aria-current="page">Home</a>
+          <a href="#contatti">Contatti</a>
+        </nav>
+      </details>
+    </div>
     <div class="theme-control" id="theme-control" hidden>
-      <label class="theme-label" for="theme-slider">Tema <strong id="current-theme" aria-hidden="true"></strong></label>
+      <strong class="theme-label" id="current-theme" aria-hidden="true"></strong>
       <div class="theme-slider">
         <div class="theme-track" id="theme-track" aria-hidden="true">
           <span class="theme-marker"></span>
         </div>
-        <input id="theme-slider" type="range" min="0" step="1">
+        <input id="theme-slider" type="range" min="0" step="1" aria-label="Tema">
       </div>
     </div>
   </header>
@@ -32,7 +47,7 @@
           <span class="name-line" data-slice="De Sa’Pinto"><span>De Sa’Pinto</span></span>
         </h1>
         <p>Studio matematica a Padova.</p>
-        <ul class="contacts" aria-label="Contatti">
+        <ul class="contacts" id="contatti" tabindex="-1" aria-label="Contatti">
           <li><a href="mailto:desapintofrancescojude@gmail.com">Scrivimi</a></li>
           <li><a href="https://github.com/jdesap">GitHub</a></li>
           <li><a href="https://linkedin.com/in/judedesapinto">LinkedIn</a></li>
