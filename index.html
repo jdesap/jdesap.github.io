@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it" data-theme="light">
+<html lang="it" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,38 +9,28 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="site">
+  <div class="backdrop" aria-hidden="true"></div>
+
   <header class="header shell">
-    <a class="wordmark" href="./">jdesap<span>.</span></a>
-    <fieldset class="themes" id="themes" hidden>
-      <legend class="visually-hidden">Tema</legend>
-      <span class="theme-label" aria-hidden="true">Tema</span>
-      <label class="theme-choice" data-choice="light" title="Chiaro">
-        <input type="radio" name="theme" value="light" checked>
-        <span class="visually-hidden">Chiaro</span>
-      </label>
-      <label class="theme-choice" data-choice="dark" title="Scuro">
-        <input type="radio" name="theme" value="dark">
-        <span class="visually-hidden">Scuro</span>
-      </label>
-      <label class="theme-choice" data-choice="dracula" title="Dracula">
-        <input type="radio" name="theme" value="dracula">
-        <span class="visually-hidden">Dracula</span>
-      </label>
-      <label class="theme-choice" data-choice="gruvbox" title="Gruvbox">
-        <input type="radio" name="theme" value="gruvbox">
-        <span class="visually-hidden">Gruvbox</span>
-      </label>
-      <label class="theme-choice" data-choice="nord" title="Nord">
-        <input type="radio" name="theme" value="nord">
-        <span class="visually-hidden">Nord</span>
-      </label>
-    </fieldset>
+    <a class="wordmark" href="./">jdesap.</a>
+    <div class="theme-control" id="theme-control" hidden>
+      <label class="theme-label" for="theme-slider">Tema <strong id="current-theme" aria-hidden="true"></strong></label>
+      <div class="theme-slider">
+        <div class="theme-track" id="theme-track" aria-hidden="true">
+          <span class="theme-marker"></span>
+        </div>
+        <input id="theme-slider" type="range" min="0" step="1">
+      </div>
+    </div>
   </header>
 
-  <main class="shell main">
-    <section class="hero" aria-labelledby="name">
+  <main class="main" id="stage">
+    <section class="hero shell" id="poster" aria-labelledby="name">
       <div class="intro">
-        <h1 id="name">Jude<br>De Sapinto<span>.</span></h1>
+        <h1 class="name" id="name" aria-label="Jude De Sapinto">
+          <span class="name-line" data-slice="Jude"><span>Jude</span></span>
+          <span class="name-line" data-slice="De Sapinto"><span>De Sapinto</span></span>
+        </h1>
         <p>Studio matematica a Padova.</p>
         <ul class="contacts" aria-label="Contatti">
           <li><a href="mailto:desapintofrancescojude@gmail.com">Scrivimi</a></li>
@@ -48,18 +38,6 @@
           <li><a href="https://linkedin.com/in/judedesapinto">LinkedIn</a></li>
         </ul>
       </div>
-
-      <figure class="plot" id="plot" hidden>
-        <canvas id="curve" role="img" aria-label="Curva chiusa di Lissajous con frequenze in rapporto tre a quattro"></canvas>
-        <figcaption class="plot-caption">
-          <span>Lissajous <span class="ratio">3∶4</span></span>
-          <label class="phase" for="phase">
-            Fase
-            <input id="phase" type="range" min="0" max="360" value="47" aria-describedby="phase-help">
-          </label>
-          <span class="visually-hidden" id="phase-help">Puoi variare la fase anche trascinando il grafico in orizzontale.</span>
-        </figcaption>
-      </figure>
     </section>
   </main>
 </body>
