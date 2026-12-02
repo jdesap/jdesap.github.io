@@ -1,94 +1,66 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="it" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>jdesap</title>
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <script>
-    const s=localStorage.getItem('theme');if(s&&s!=='light')document.documentElement.setAttribute('data-theme',s);
-  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sito personale di Jude De Sapinto, studente di matematica a Padova.">
+  <title>Jude De Sapinto</title>
+  <script src="assets/js/site.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <div class="grain"></div>
+<body class="site">
+  <header class="header shell">
+    <a class="wordmark" href="./">jdesap<span>.</span></a>
+    <fieldset class="themes" id="themes" hidden>
+      <legend class="visually-hidden">Tema</legend>
+      <span class="theme-label" aria-hidden="true">Tema</span>
+      <label class="theme-choice" data-choice="light" title="Chiaro">
+        <input type="radio" name="theme" value="light" checked>
+        <span class="visually-hidden">Chiaro</span>
+      </label>
+      <label class="theme-choice" data-choice="dark" title="Scuro">
+        <input type="radio" name="theme" value="dark">
+        <span class="visually-hidden">Scuro</span>
+      </label>
+      <label class="theme-choice" data-choice="dracula" title="Dracula">
+        <input type="radio" name="theme" value="dracula">
+        <span class="visually-hidden">Dracula</span>
+      </label>
+      <label class="theme-choice" data-choice="gruvbox" title="Gruvbox">
+        <input type="radio" name="theme" value="gruvbox">
+        <span class="visually-hidden">Gruvbox</span>
+      </label>
+      <label class="theme-choice" data-choice="nord" title="Nord">
+        <input type="radio" name="theme" value="nord">
+        <span class="visually-hidden">Nord</span>
+      </label>
+    </fieldset>
+  </header>
 
-  <nav>
-    <a href="index.html" class="nav-name">jdesap</a>
-    <div class="nav-links">
-      <a href="math/index.html">math</a>
-      <a href="blog/index.html">blog</a>
-      <div class="theme-picker" id="themePicker">
-        <button class="theme-dot" data-theme="light"   style="background:#8b3a1a" aria-label="Light"   title="light"></button>
-        <button class="theme-dot" data-theme="dark"    style="background:#c4673a" aria-label="Dark"    title="dark"></button>
-        <button class="theme-dot" data-theme="dracula" style="background:#bd93f9" aria-label="Dracula" title="dracula"></button>
-        <button class="theme-dot" data-theme="gruvbox" style="background:#fabd2f" aria-label="Gruvbox" title="gruvbox"></button>
-        <button class="theme-dot" data-theme="nord"    style="background:#88c0d0" aria-label="Nord"    title="nord"></button>
+  <main class="shell main">
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <h1 id="name">Jude<br>De Sapinto<span>.</span></h1>
+        <p>Studio matematica a Padova.</p>
+        <ul class="contacts" aria-label="Contatti">
+          <li><a href="mailto:desapintofrancescojude@gmail.com">Scrivimi</a></li>
+          <li><a href="https://github.com/jdesap">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/judedesapinto">LinkedIn</a></li>
+        </ul>
       </div>
-    </div>
-  </nav>
 
-  <main class="home-main">
-    <div class="home-content">
-      <div class="intro-block">
-        <span class="label">About</span>
-        <h1>jdesap</h1>
-
-        <!-- Intro -->
-        <p class="intro-text">
-           I made this website to showcase (and store) notes, lectures and articles about maths and other things I love; take it as a sort of journal/portfolio.
-        </p>
-
-        <!-- Contatti -->
-        <div class="contact-links">
-          <a href="mailto:you@email.com" class="contact-pill">
-            <i class="fa-regular fa-envelope pill-icon"></i> desapintofrancescojude@gmail.com
-          </a>
-          <a href="https://linkedin.com/in/judedesapinto" target="_blank" class="contact-pill">
-            <i class="fa-brands fa-linkedin pill-icon"></i> linkedin.com/in/judedesapinto
-          </a>
-        </div>
-      </div>
-
-      <div class="home-sections">
-        <a href="math/index.html" class="section-card">
-          <span class="card-label">Section 01</span>
-          <h2>math</h2>
-          <p>notes and lectures mainly about olympiad mathematics.</p>
-          <span class="arrow">→</span>
-        </a>
-        <a href="blog/index.html" class="section-card">
-          <span class="card-label">Section 02</span>
-          <h2>blog</h2>
-          <p>thoughts on other things: books, ideas, philosophy, whatever I feel like writing about.</p>
-          <span class="arrow">→</span>
-        </a>
-      </div>
-    </div>
+      <figure class="plot" id="plot" hidden>
+        <canvas id="curve" role="img" aria-label="Curva chiusa di Lissajous con frequenze in rapporto tre a quattro"></canvas>
+        <figcaption class="plot-caption">
+          <span>Lissajous <span class="ratio">3∶4</span></span>
+          <label class="phase" for="phase">
+            Fase
+            <input id="phase" type="range" min="0" max="360" value="47" aria-describedby="phase-help">
+          </label>
+          <span class="visually-hidden" id="phase-help">Puoi variare la fase anche trascinando il grafico in orizzontale.</span>
+        </figcaption>
+      </figure>
+    </section>
   </main>
-
-  <footer>
-    <span>Built with GitHub Pages</span>
-  </footer>
-
-  <script>
-    function applyTheme(th) {
-      if (th === 'light') document.documentElement.removeAttribute('data-theme');
-      else document.documentElement.setAttribute('data-theme', th);
-      document.querySelectorAll('.theme-dot').forEach(d =>
-        d.classList.toggle('active', d.dataset.theme === th)
-      );
-    }
-    applyTheme(localStorage.getItem('theme') || 'light');
-    document.getElementById('themePicker').addEventListener('click', e => {
-      const dot = e.target.closest('.theme-dot');
-      if (!dot) return;
-      const th = dot.dataset.theme;
-      localStorage.setItem('theme', th);
-      applyTheme(th);
-    });
-  </script>
 </body>
 </html>
