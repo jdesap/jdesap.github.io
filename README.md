@@ -1,8 +1,10 @@
 # jdesap.github.io
 
-Sito personale di Jude De Sapinto, pubblicato su [GitHub Pages](https://jdesap.github.io).
+Sito personale di Jude De Sa’Pinto, pubblicato su [GitHub Pages](https://jdesap.github.io).
 
 La home è in `index.html`. Palette e sfondi sono in `assets/css/style.css`. Il cursore dei temi e il movimento del titolo allo scroll sono in `assets/js/site.js`. Il tema scelto è salvato nel browser.
+
+Quando modifichi il CSS o il JavaScript, aggiorna il parametro `v` del relativo URL in `index.html` per far scaricare il file nuovo ai browser.
 
 Per l’anteprima locale, dalla radice del repository esegui `python3 -m http.server 8000` e apri [localhost:8000](http://localhost:8000).
 
