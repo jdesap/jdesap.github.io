@@ -2,13 +2,22 @@
 
 Sito personale di Jude De Sa’Pinto, pubblicato su [GitHub Pages](https://jdesap.github.io).
 
-La home è in `index.html`. Palette e sfondi sono in `assets/css/style.css`. Il cursore dei temi e il movimento del titolo allo scroll sono in `assets/js/site.js`. Il tema scelto è salvato nel browser.
+La home è in `index.html`. Il menu comune è in `_layouts/site.html`, le palette e gli sfondi sono in `assets/css/style.css`, il cursore dei temi e il movimento del titolo allo scroll sono in `assets/js/site.js`. Il tema scelto è salvato nel browser.
 
-Quando modifichi il CSS o il JavaScript, aggiorna il parametro `v` del relativo URL in `index.html` per far scaricare il file nuovo ai browser.
+Quando modifichi il CSS o il JavaScript, aggiorna il parametro `v` del relativo URL in `_layouts/site.html` per far scaricare il file nuovo ai browser.
 
-Per l’anteprima locale, dalla radice del repository esegui `python3 -m http.server 8000` e apri [localhost:8000](http://localhost:8000).
+Per un’anteprima completa, usa Jekyll dalla radice del repository. Esegui `jekyll serve --destination /tmp/jdesap-preview` e apri [localhost:4000](http://localhost:4000). [Guida di GitHub all’anteprima locale](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll).
 
-Per aggiungere una pagina, crea il relativo file HTML e inserisci il link nel menu di `index.html` quando è pronto. Il sito usa HTML, CSS e JavaScript, senza build o backend. Le vecchie pagine sono recuperabili dalla cronologia Git.
+Per aggiungere altre pagine al sito, inserisci i link in `_layouts/site.html`. Il sito resta statico e GitHub Pages esegue la build. Le vecchie pagine sono recuperabili dalla cronologia Git.
+
+## Come pubblicare una dispensa
+
+1. Apri la [cartella `dispense` su GitHub](https://github.com/jdesap/jdesap.github.io/tree/main/dispense).
+2. Seleziona **Add file** → **Upload files** e trascina il PDF. Usa un nome leggibile, per esempio `Algebra - Gruppi e sottogruppi.pdf`.
+3. Premi **Commit changes** su `main`. Se GitHub propone un nuovo ramo, completa la pull request su `main`.
+4. Quando GitHub Pages ha finito di pubblicare, il file compare in [Dispense](https://jdesap.github.io/dispense/). Il titolo si ricava dal nome del file.
+
+Con GitHub Desktop, copia i file nella cartella locale `dispense/`, fai **Commit to main** e poi **Push origin**. Puoi usare sottocartelle come `dispense/Algebra/`. Sono elencati PDF, ZIP, TXT, TEX, DOCX, ODT, PPTX, EPUB, PNG e JPEG. I file sono pubblici. Dal browser puoi caricare fino a 25 MiB per file. [Guida al caricamento su GitHub](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository).
 
 ## Immagini
 

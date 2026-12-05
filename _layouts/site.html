@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description | escape }}">
+  <title>{{ page.title | escape }}</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v=f38effac"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=0b1c6b01">
+</head>
+<body class="site{% if page.body_class %} {{ page.body_class }}{% endif %}">
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop-art" data-theme="light"></div>
+    <div class="backdrop-art" data-theme="dark"></div>
+    <div class="backdrop-art" data-theme="dracula"></div>
+    <div class="backdrop-art" data-theme="gruvbox"></div>
+    <div class="backdrop-art" data-theme="nord"></div>
+  </div>
+
+  <header class="header shell">
+    <div class="header-start">
+      <a class="wordmark" href="{{ '/' | relative_url }}">jdesap.</a>
+      <details class="site-menu" id="site-menu">
+        <summary>Menu</summary>
+        <nav class="site-links" aria-label="Navigazione del sito">
+          <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
+          <a href="{{ '/dispense/' | relative_url }}"{% if page.url == "/dispense/" %} aria-current="page"{% endif %}>Dispense</a>
+          <a href="{{ '/' | relative_url }}#contatti">Contatti</a>
+        </nav>
+      </details>
+    </div>
+    <div class="theme-control" id="theme-control" hidden>
+      <strong class="theme-label" id="current-theme" aria-hidden="true"></strong>
+      <div class="theme-slider">
+        <div class="theme-track" id="theme-track" aria-hidden="true">
+          <span class="theme-marker"></span>
+        </div>
+        <input id="theme-slider" type="range" min="0" step="1" aria-label="Tema">
+      </div>
+    </div>
+  </header>
+
+  {{ content }}
+</body>
+</html>

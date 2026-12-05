@@ -1,0 +1,50 @@
+---
+layout: site
+permalink: /dispense/
+body_class: library-page
+title: Dispense · Jude De Sa’Pinto
+description: Appunti, dispense e materiali di studio di Jude De Sa’Pinto.
+---
+{%- assign folder = '/dispense/' -%}
+{%- assign folder_length = folder | size -%}
+{%- assign formats = '.pdf,.zip,.txt,.tex,.docx,.odt,.pptx,.epub,.png,.jpg,.jpeg' | split: ',' -%}
+{%- assign files = site.static_files | sort_natural: 'path' -%}
+
+{%- capture entries -%}
+  {%- for file in files -%}
+    {%- assign directory = file.path | slice: 0, folder_length -%}
+    {%- assign format = file.extname | downcase -%}
+    {%- if directory == folder and formats contains format %}
+      {%- assign relative_path = file.path | remove_first: folder -%}
+      {%- assign filename_length = file.name | size -%}
+      {%- assign category_length = relative_path | size | minus: filename_length | minus: 1 -%}
+      {%- assign extension_length = file.extname | size -%}
+      {%- assign title_length = filename_length | minus: extension_length -%}
+      {%- assign title = file.name | slice: 0, title_length | replace: '_', ' ' -%}
+      {%- assign href = relative_path | url_encode | replace: '+', '%20' | replace: '%2F', '/' -%}
+      <li>
+        <a class="document-link" href="{{ href | escape }}">
+          <span>
+            {%- if category_length > 0 %}
+              <span class="document-category">{{ relative_path | slice: 0, category_length | replace: '_', ' ' | replace: '-', ' ' | escape }}</span>
+            {%- endif %}
+            {{ title | escape }}
+          </span>
+          <span class="document-format">{{ format | remove_first: '.' | upcase }}</span>
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign entries = entries | strip %}
+
+<main class="library shell">
+  <h1>Dispense</h1>
+  {% if entries == empty %}
+    <p class="library-empty">Nessuna dispensa pubblicata.</p>
+  {% else %}
+    <ul class="document-list">
+      {{ entries }}
+    </ul>
+  {% endif %}
+</main>

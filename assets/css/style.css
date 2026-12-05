@@ -105,7 +105,7 @@ html[data-theme="dark"] .backdrop-art[data-theme="dark"],
 html[data-theme="dracula"] .backdrop-art[data-theme="dracula"],
 html[data-theme="gruvbox"] .backdrop-art[data-theme="gruvbox"],
 html[data-theme="nord"] .backdrop-art[data-theme="nord"] {
-  opacity: 1;
+  opacity: var(--art-opacity, 1);
 }
 
 .header {
@@ -187,6 +187,10 @@ html[data-theme="nord"] .backdrop-art[data-theme="nord"] {
 .site-links a:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
+}
+
+.site-links a[aria-current="page"] {
+  font-weight: 700;
 }
 
 .theme-control {
@@ -314,6 +318,10 @@ html[data-theme="nord"] .backdrop-art[data-theme="nord"] {
     transition: background-color 260ms ease, color 260ms ease;
   }
 
+  .library-page .header {
+    transition: background-color 260ms ease;
+  }
+
   .backdrop-art {
     transition: opacity 260ms ease;
   }
@@ -392,6 +400,74 @@ html[data-theme="nord"] .backdrop-art[data-theme="nord"] {
 
 .contacts a:hover {
   text-decoration-thickness: 2px;
+}
+
+.library-page {
+  --art-opacity: 0.35;
+}
+
+.library-page .header {
+  background: var(--page);
+}
+
+.library {
+  position: relative;
+  padding-block: clamp(2.5rem, 8vh, 6rem) 4rem;
+}
+
+.library h1 {
+  margin: 0 0 clamp(1.75rem, 5vw, 3.5rem);
+  font-size: clamp(2.75rem, 12vw, 9.5rem);
+  letter-spacing: -0.075em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.document-list,
+.library-empty {
+  max-width: 46rem;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.library-empty {
+  padding-block: 1rem;
+}
+
+.document-list {
+  padding: 0;
+  list-style: none;
+}
+
+.document-link {
+  display: grid;
+  min-height: 3.75rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 0.25rem;
+  border-bottom: 1px solid var(--rule);
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.document-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.document-category,
+.document-format {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.document-category {
+  display: block;
+  margin-bottom: 0.2rem;
 }
 
 :focus-visible {

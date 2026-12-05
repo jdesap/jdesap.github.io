@@ -65,6 +65,8 @@ window.addEventListener("DOMContentLoaded", () => {
 
   const stage = document.getElementById("stage");
   const poster = document.getElementById("poster");
+  if (!stage || !poster) return;
+
   const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
   let scrollFrame;
 
